@@ -1,0 +1,6 @@
+# Configuração do perfil "local" (ativado em application.properties).
+# Copie este arquivo para application-local.properties e ajuste os valores
+# para o seu PostgreSQL. O arquivo copiado está no .gitignore e não é versionado.
+spring.datasource.url=jdbc:postgresql://localhost:5432/bd_jogadores
+spring.datasource.username=seu_usuario
+spring.datasource.password=sua_senha

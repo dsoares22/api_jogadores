@@ -17,7 +17,7 @@ services:
       retries: 10
 
   backend:
-    build: .
+    build: ./backend
     environment:
       SPRING_PROFILES_ACTIVE: docker
       SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/bd_jogadores
@@ -31,7 +31,7 @@ services:
 
   frontend:
     build:
-      context: "./frontend_api_jogadores "
+      context: ./frontend
       args:
         VITE_API_URL: http://localhost:${BACKEND_PORT:-8080}
     ports:
