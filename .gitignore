@@ -1,6 +1,29 @@
-# Sistema operacional (macOS)
+# Variáveis de ambiente
+.env
+.env.*
+!.env.example
+
+# Configurações locais do Spring (credenciais) — o .example continua versionado
+**/application-local.properties
+**/application-dev.properties
+!**/application-local.properties.example
+
+# Saídas de build e dependências
+**/node_modules/
+**/dist/
+**/target/
+.vite/
+**/.vite/
+coverage/
+**/coverage/
+
+# Sistema operacional
 .DS_Store
 **/.DS_Store
+Thumbs.db
+
+# Logs
+*.log
 
 # IDEs
 .idea/
@@ -9,14 +32,3 @@
 *.ipr
 *.iws
 out/
-
-# Backend (Java / Spring)
-target/
-application-local.properties
-application-dev.properties
-
-# Frontend (Node / Vue / Vite)
-**/node_modules/
-**/dist/
-**/.vite/
-*.log
