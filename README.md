@@ -166,6 +166,57 @@ Execute na raiz do projeto:
 
 ---
 
+## 💻 Como Executar sem Docker (desenvolvimento local)
+
+O código do backend fica na pasta `backend/` e o do frontend na pasta `frontend/`.
+
+### Pré-requisitos
+
+- **Java 17+** e **Maven**
+- **Node.js 20+**
+- **PostgreSQL** com o banco `bd_jogadores` criado (o script da tabela está em `docker/postgres/init.sql`)
+
+### 1. Configurar o perfil `local` do backend
+
+O `application.properties` ativa o perfil **`local`**, que lê as credenciais do banco do arquivo `application-local.properties`. Esse arquivo **não é versionado** (está no `.gitignore`), então crie o seu a partir do exemplo:
+
+```bash
+cp backend/src/main/resources/application-local.properties.example \
+   backend/src/main/resources/application-local.properties
+```
+
+Depois edite o arquivo copiado com a URL, o usuário e a senha do seu PostgreSQL:
+
+```properties
+spring.datasource.url=jdbc:postgresql://localhost:5432/bd_jogadores
+spring.datasource.username=seu_usuario
+spring.datasource.password=sua_senha
+```
+
+> Para usar o banco do Docker (`docker compose up -d db`), aponte para `jdbc:postgresql://localhost:5433/bd_jogadores` com usuário e senha `jogadores`.
+
+### 2. Backend
+
+```bash
+cd backend
+mvn spring-boot:run      # inicia a API em http://localhost:8080
+mvn test                 # executa os testes
+mvn package              # gera o .jar em backend/target/
+```
+
+### 3. Frontend
+
+```bash
+cd frontend
+npm install
+npm run dev              # servidor de desenvolvimento do Vite
+npm run build            # gera os arquivos estáticos em frontend/dist/
+```
+
+O frontend usa `http://localhost:8080` como endereço da API por padrão; para mudar, defina a variável `VITE_API_URL`.
+
+---
+
 ## 👨‍💻 Autor
 
 Desenvolvido por **Davi Silva Soares**.
